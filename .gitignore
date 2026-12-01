@@ -1,0 +1,14 @@
+# Build output and executables are not submitted
+build/
+cmake-build-*/
+*.exe
+*.o
+*.obj
+arabizi
+hash_table_test
+.vs/
+.vscode/
+.idea/
+
+.DS_Store
+__MACOSX/

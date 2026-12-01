@@ -1,0 +1,63 @@
+# Arabizi Autocorrect - test sentences
+# ------------------------------------
+# Every non-comment line is one sentence. Run them with
+#     menu option 2 and the path tests/test_sentences.txt
+# or, without the menu (frequencies are then not changed):
+#     ./arabizi --check tests/test_sentences.txt
+# The comment above each sentence says what it demonstrates.
+
+# 1. Every word correct (the example from the assignment).
+ana 3ayez a2ablak bokra 3ashan el meeting
+
+# 2. Capitalisation and punctuation do not change the result (all correct).
+Ana 3AYEZ a2ablak BOKRA, 3ashan el Meeting!!!
+
+# 3. Variation kind 1 - vowels left out or added: 3ayz, bs, mesh, 3arf, kda.
+howa 3ayz yegi bs mesh 3arf ezay kda
+
+# 4. Variation kind 2 - different vowel letters: inta, bukra, kwayisa, ento.
+inta raye7 el gam3a bukra? heya kwayisa w ento fen?
+
+# 5. Variation kind 3 - a number vs. letters for an Arabic sound: habibi (7), khalas (5), shoghl (8), ghaly (8).
+habibi khalas, el shoghl ba2a ghaly awy
+
+# 6. Variation kind 3 again - qaf/hamza written as q or ': qahwa, delwa'ty.
+ana fel qahwa delwa'ty
+
+# 7. Variation kind 4 - ain/hamza (3/2) dropped or written as a vowel: maalesh, ahwa, ala, delwaty, soal.
+maalesh ana fel ahwa delwaty, 3andy soal ala el project
+
+# 8. Variation kind 5 - doubled letters (or a missing double): yala, kwayyes, lama, ezzayak.
+yala ya basha, el akl kwayyes lama ezzayak?
+
+# 9. Variation kind 6 - letters stretched for emphasis: 7elwwww, awyyyy, yallaaaa.
+el match kan 7elwwww awyyyy, yallaaaa nero7
+
+# 10. Variation kind 7 - alternative letters for the same sound: aiwa (y/i), shoukran (ou), chokran (ch), jedid (j/g), 3ady (y/i).
+aiwa, shoukran ya basha, chokran, el laptop jedid w 3ady
+
+# 11. Variation kind 8 - silent h at the end: kedah, dah, deh, lessah.
+kedah tamam, dah el beit w deh el o2da w howa lessah nayem
+
+# 12. Several kinds in one sentence: 7abiby and enty (y/i), mish (vowel added), bukra (vowel changed).
+7abiby enty mish fady bukra?
+
+# 13. Unknown words (typing mistakes) with good suggestions: shokram, 3arez, bokta, meetimg.
+shokram ya basha, ana 3arez a2ablak bokta 3ashan el meetimg
+
+# 14. More typing mistakes: tamal (m->l), emte7am (n->m, a neighbouring key), yalal (two letters swapped);
+#     mafesh and naharda are recognised as variants (ee written as e, "el naharda" without the "en").
+tamal, mafesh emte7am el naharda? yalal
+
+# 15. Unknown words with NO reasonable suggestion: xqzt, plmkoj, brrrzqk.
+ana 3ayez xqzt w plmkoj brrrzqk
+
+# 16. Numbers are skipped, English chat words are recognised: deadline, exam, ok.
+el deadline el sa3a 5 w el exam yom 15 ok
+
+# 17. Non-Latin characters and emoji are treated as separators and never crash the program.
+ana ٣ايز 🙂 tamam ✓ yalla
+
+# 18. Learning: when this file is checked through the menu (option 2), every
+#     recognised word gains +1 frequency, so repeated words climb in autocomplete.
+yalla yalla yalla nero7 el gym
